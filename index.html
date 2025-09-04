@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos de Redes de Computadoras</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Encabezado */
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2b5876);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: #4CAF50;
+        }
+        
+        /* Navegación */
+        nav {
+            background-color: #2c3e50;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            position: relative;
+        }
+        
+        nav ul li a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background-color: #34495e;
+        }
+        
+        /* Submenú */
+        .submenu {
+            display: none;
+            position: absolute;
+            background-color: #34495e;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            z-index: 1;
+        }
+        
+        nav ul li:hover .submenu {
+            display: block;
+        }
+        
+        .submenu a {
+            padding: 12px 16px;
+            border-bottom: 1px solid #2c3e50;
+        }
+        
+        /* Banner principal */
+        .banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232c3e50"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%2334495e" stroke-width="2"/></svg>');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 40px;
+        }
+        
+        .banner h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .banner p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Tarjetas de contenido */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .card-body h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .card-body ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .card-body li {
+            margin-bottom: 8px;
+        }
+        
+        /* Secciones de contenido */
+        .content-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .content-section h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        /* Pie de página */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .footer-links a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            .submenu {
+                position: static;
+                display: none;
+                width: 100%;
+            }
+            
+            nav ul li:hover .submenu {
+                display: block;
+            }
+            
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Redes<span>Computadoras</span></div>
+        </div>
+    </header>
+    
+    <!-- Navegación -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li>
+                    <a href="#modelo-osi">Modelo OSI/TCP-IP</a>
+                    <div class="submenu">
+                        <a href="#capa1">Capa 1: Física</a>
+                        <a href="#capa2">Capa 2: Enlace de Datos</a>
+                        <a href="#capa3">Capa 3: Red</a>
+                        <a href="#capa4">Capa 4: Transporte</a>
+                        <a href="#capas5-7">Capas 5-7: Sesión, Presentación, Aplicación</a>
+                    </div>
+                </li>
+                <li><a href="#topologias">Topologías de Red</a></li>
+                <li><a href="#dispositivos">Dispositivos de Red</a></li>
+                <li><a href="#protocolos">Protocolos & Servicios</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Banner principal -->
+    <section class="banner" id="inicio">
+        <div class="container">
+            <h1>Fundamentos de Redes de Computadoras</h1>
+            <p>Aprende desde los conceptos básicos hasta los temas avanzados de redes, protocolos, topologías y dispositivos de networking.</p>
+        </div>
+    </section>
+    
+    <!-- Tarjetas de contenido principal -->
+    <div class="container">
+        <div class="card-container">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Modelo OSI</h2>
+                </div>
+                <div class="card-body">
+                    <h3>Las 7 capas del modelo de interconexión</h3>
+                    <ul>
+                        <li>Capa Física (1)</li>
+                        <li>Capa de Enlace (2)</li>
+                        <li>Capa de Red (3)</li>
+                        <li>Capa de Transporte (4)</li>
+                        <li>Capa de Sesión (5)</li>
+                        <li>Capa de Presentación (6)</li>
+                        <li>Capa de Aplicación (7)</li>
+                    </ul>
+                    <a href="#modelo-osi">Leer más →</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2>Topologías</h2>
+                </div>
+                <div class="card-body">
+                    <h3>Estructuras de redes</h3>
+                    <ul>
+                        <li>Topología en Estrella</li>
+                        <li>Topología en Anillo</li>
+                        <li>Topología en Bus</li>
+                        <li>Topología en Malla</li>
+                        <li>Topología Híbrida</li>
+                    </ul>
+                    <a href="#topologias">Leer más →</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2>Protocolos</h2>
+                </div>
+                <div class="card-body">
+                    <h3>Protocolos esenciales de red</h3>
+                    <ul>
+                        <li>TCP/IP</li>
+                        <li>HTTP/HTTPS</li>
+                        <li>DNS</li>
+                        <li>SMTP/POP3/IMAP</li>
+                        <li>FTP/SSH</li>
+                    </ul>
+                    <a href="#protocolos">Leer más →</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sección Modelo OSI -->
+        <section class="content-section" id="modelo-osi">
+            <h2>Modelo OSI/TCP-IP</h2>
+            <p>El Modelo OSI (Open Systems Interconnection) es un marco de referencia para la comunicación entre sistemas. Divide el proceso de comunicación en siete capas abstractas, cada una con una función específica.</p>
+            
+            <h3 id="capa1">Capa 1: Capa Física</h3>
+            <p>Se encarga de la transmisión de bits brutos (0s y 1s) a través de un medio de comunicación.</p>
+            <ul>
+                <li><strong>Medios de transmisión:</strong> cable de cobre UTP, fibra óptica, wireless</li>
+                <li><strong>Tecnologías:</strong> ADSL, cablemódem</li>
+                <li><strong>Dispositivos:</strong> hubs, repetidores, cables, conectores</li>
+            </ul>
+            
+            <h3 id="capa2">Capa 2: Capa de Enlace de Datos</h3>
+            <p>Transforma la capa física en un enlace aparentemente libre de errores. Gestiona el acceso al medio, la detección de errores y el control de flujo entre dos nodos adyacentes.</p>
+            <ul>
+                <li><strong>Protocolos:</strong> Ethernet (IEEE 802.3), Wi-Fi (IEEE 802.11)</li>
+                <li><strong>Direccionamiento:</strong> Direcciones MAC</li>
+                <li><strong>Dispositivos:</strong> switches, bridges</li>
+            </ul>
+            
+            <h3 id="capa3">Capa 3: Capa de Red</h3>
+            <p>Gestiona el enrutamiento de paquetes desde el origen hasta el destino, potentially a través de múltiples redes. Es el corazón de Internet.</p>
+            <ul>
+                <li><strong>Protocolo:</strong> IP (IPv4 e IPv6)</li>
+                <li><strong>Funciones:</strong> direccionamiento, subredes, fragmentación</li>
+                <li><strong>Dispositivos:</strong> routers</li>
+            </ul>
+            
+            <h3 id="capa4">Capa 4: Capa de Transporte</h3>
+            <p>Proporciona servicios de comunicación de extremo a extremo entre las aplicaciones de los hosts finales.</p>
+            <ul>
+                <li><strong>TCP:</strong> Orientado a conexión, confiable, con control de flujo y congestión</li>
+                <li><strong>UDP:</strong> No orientado a conexión, rápido, pero no confiable</li>
+                <li><strong>Conceptos:</strong> puertos, segmentación, multiplexación</li>
+            </ul>
+            
+            <h3 id="capas5-7">Capas 5, 6 y 7: Sesión, Presentación y Aplicación</h3>
+            <p>Estas capas se combinan a menudo en la Capa de Aplicación en la pila TCP/IP.</p>
+            <ul>
+                <li><strong>Capa de Sesión (5):</strong> Establece, gestiona y termina las conexiones entre aplicaciones</li>
+                <li><strong>Capa de Presentación (6):</strong> Traduce, cifra y comprime datos</li>
+                <li><strong>Capa de Aplicación (7):</strong> Proporciona servicios de red a las aplicaciones</li>
+                <li><strong>Protocolos:</strong> HTTP/HTTPS, DNS, SMTP, FTP, SSH</li>
+            </ul>
+        </section>
+        
+        <!-- Sección Topologías -->
+        <section class="content-section" id="topologias">
+            <h2>Topologías de Red</h2>
+            <p>La topología de red define la estructura física o lógica en la que los dispositivos se conectan entre sí.</p>
+            
+            <h3>Topología en Estrella</h3>
+            <p>Todos los dispositivos se conectan a un punto central (concentrador, switch o router). Es la más común en redes LAN modernas.</p>
+            <ul>
+                <li><strong>Ventajas:</strong> Fácil de instalar y administrar, fallos fácilmente localizables</li>
+                <li><strong>Desventajas:</strong> El punto central es un único punto de fallo</li>
+            </ul>
+            
+            <h3>Topología en Anillo</h3>
+            <p>Los dispositivos se conectan en un círculo cerrado, donde cada dispositivo está conectado exactamente a otros dos dispositivos.</p>
+            <ul>
+                <li><strong>Ventajas:</strong> Rendimiento uniforme, no hay colisiones</li>
+                <li><strong>Desventajas:</strong> La falla de un dispositivo afecta a toda la red</li>
+            </ul>
+            
+            <h3>Topología en Bus</h3>
+            <p>Todos los dispositivos comparten un único canal de comunicación (bus).</p>
+            <ul>
+                <li><strong>Ventajas:</strong> Simple y económico para redes pequeñas</li>
+                <li><strong>Desventajas:</strong> Difficult troubleshooting, rendimiento disminuye con muchos dispositivos</li>
+            </ul>
+            
+            <h3>Topología en Malla</h3>
+            <p>Cada dispositivo está conectado a uno o más dispositivos, proporcionando múltiples caminos para los datos.</p>
+            <ul>
+                <li><strong>Ventajas:</strong> Mayor redundancia y confiabilidad</li>
+                <li><strong>Desventajas:</strong> Alto costo y complejidad de instalación</li>
+            </ul>
+            
+            <h3>Topología Híbrida</h3>
+            <p>Combina dos o más topologías diferentes para aprovechar sus ventajas.</p>
+        </section>
+        
+        <!-- Sección Protocolos -->
+        <section class="content-section" id="protocolos">
+            <h2>Protocolos & Servicios</h2>
+            <p>Los protocolos de red son conjuntos de reglas que definen cómo se comunican los dispositivos en una red.</p>
+            
+            <table>
+                <tr>
+                    <th>Protocolo</th>
+                    <th>Puerto</th>
+                    <th>Función</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td>HTTP/HTTPS</td>
+                    <td>80 / 443</td>
+                    <td>Web</td>
+                    <td>El protocolo fundamental de la web. HTTP transfiere texto plano, HTTPS lo cifra con TLS.</td>
+                </tr>
+                <tr>
+                    <td>DNS</td>
+                    <td>53</td>
+                    <td>Resolución de Nombres</td>
+                    <td>Traduce nombres de dominio fáciles de recordar a direcciones IP.</td>
+                </tr>
+                <tr>
+                    <td>SMTP</td>
+                    <td>25</td>
+                    <td>Envío de Correo</td>
+                    <td>Protocolo para enviar correo electrónico entre servidores.</td>
+                </tr>
+                <tr>
+                    <td>POP3/IMAP</td>
+                    <td>110 / 143</td>
+                    <td>Recepción de Correo</td>
+                    <td>Protocolos para recuperar correo desde un servidor.</td>
+                </tr>
+                <tr>
+                    <td>FTP/SFTP</td>
+                    <td>20,21 / 22</td>
+                    <td>Transferencia de Archivos</td>
+                    <td>Transfiere archivos entre un cliente y un servidor.</td>
+                </tr>
+                <tr>
+                    <td>DHCP</td>
+                    <td>67,68</td>
+                    <td>Asignación IP Automática</td>
+                    <td>Asigna automáticamente direcciones IP a los dispositivos.</td>
+                </tr>
+                <tr>
+                    <td>SSH</td>
+                    <td>22</td>
+                    <td>Terminal Segura</td>
+                    <td>Permite acceder y gestionar remotamente un sistema de forma segura.</td>
+                </tr>
+            </table>
+        </section>
+    </div>
+    
+    <!-- Pie de página -->
+    <footer>
+        <div class="container footer-content">
+            <p>© 2023 Fundamentos de Redes de Computadoras. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#modelo-osi">Modelo OSI</a>
+                <a href="#topologias">Topologías</a>
+                <a href="#protocolos">Protocolos</a>
+                <a href="#">Contacto</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Funcionalidad básica para el menú desplegable en móviles
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuItems = document.querySelectorAll('nav ul li');
+            
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 768) {
+                        const submenu = this.querySelector('.submenu');
+                        if (submenu) {
+                            e.preventDefault();
+                            submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
